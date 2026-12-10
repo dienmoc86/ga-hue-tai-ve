@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn cài đặt · Ga Huế – Trung tâm điều hành</title>
+<style>
+  :root {
+    --paper: #f5f0e6; --surface: #fffdf9; --sunk: #f9f4ea; --ink: #18203a; --ink-2: #3d4560; --ink-3: #6b7189;
+    --line: #e5dcc9; --navy: #141c33; --gold: #e6b84e; --brick: #b3402f; --rail: #24558f; --green: #25714f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.65 "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  header {
+    background: var(--navy); color: #fff; padding: 36px 24px 30px;
+    border-bottom: 4px solid var(--gold);
+  }
+  header .wrap { display: flex; align-items: center; gap: 18px; }
+  .logo {
+    flex: none; width: 56px; height: 56px; border-radius: 14px; background: var(--brick);
+    display: grid; place-items: center;
+  }
+  header small { color: var(--gold); letter-spacing: .14em; text-transform: uppercase; font-weight: 700; font-size: 12.5px; }
+  header h1 { margin: 2px 0 0; font-size: 28px; line-height: 1.25; }
+  header p { margin: 4px 0 0; color: #c9cee0; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  main { padding: 28px 24px 64px; }
+  nav.toc {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 28px;
+  }
+  nav.toc strong { display: block; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+  nav.toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+  nav.toc a { color: var(--rail); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; margin-bottom: 18px;
+  }
+  h2 { margin: 0 0 12px; font-size: 21px; display: flex; align-items: center; gap: 12px; }
+  h2 .no {
+    flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: var(--gold);
+    display: grid; place-items: center; font-size: 15px;
+  }
+  h3 { margin: 18px 0 6px; font-size: 16.5px; }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 10px 0 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 0 0 12px 42px; }
+  ol.steps > li::before {
+    content: counter(s); position: absolute; left: 0; top: 1px; width: 28px; height: 28px; border-radius: 8px;
+    background: #f8e5de; color: var(--brick); font-weight: 700; display: grid; place-items: center; font-size: 14px;
+  }
+  code, kbd, .path {
+    font-family: Consolas, "SF Mono", Menlo, monospace; font-size: .9em; background: var(--sunk);
+    border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px;
+  }
+  pre {
+    background: var(--navy); color: #e8ebf5; border-radius: 10px; padding: 12px 16px; overflow-x: auto;
+    font: 14px/1.6 Consolas, "SF Mono", Menlo, monospace;
+  }
+  .tip, .warn {
+    border-radius: 10px; padding: 10px 14px; margin: 12px 0 4px; font-size: 15px;
+  }
+  .tip { background: #e0eaf6; color: #183c66; }
+  .warn { background: #fdf6e0; color: #6c4d0c; border: 1px solid #ecd9a4; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { font-size: 13px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+  td:first-child { font-weight: 600; width: 34%; }
+  footer { text-align: center; color: var(--ink-3); font-size: 13.5px; margin-top: 28px; }
+  @media (max-width: 640px) {
+    nav.toc ol { columns: 1; }
+    section { padding: 18px; }
+    header h1 { font-size: 23px; }
+  }
+  @media print {
+    body { background: #fff; }
+    header { background: #fff; color: var(--ink); border-bottom: 2px solid var(--ink); }
+    header p { color: var(--ink-2); }
+    section { break-inside: avoid; }
+    nav.toc { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>
+    </div>
+    <div>
+      <small>Hướng dẫn cài đặt · phiên bản 1.0.0</small>
+      <h1>Ga Huế – Trung tâm điều hành</h1>
+      <p>Cài lần đầu, thiết lập, dùng trên điện thoại, sao lưu và nâng cấp.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="toc">
+    <strong>Nội dung</strong>
+    <ol>
+      <li><a href="#windows">Cài trên máy Windows</a></li>
+      <li><a href="#mac">Cài trên máy Mac</a></li>
+      <li><a href="#thiet-lap">Thiết lập lần đầu</a></li>
+      <li><a href="#dien-thoai">Dùng trên điện thoại</a></li>
+      <li><a href="#sao-luu">Sao lưu, nâng cấp phiên bản</a></li>
+      <li><a href="#may-chu">Chạy trên máy chủ (Docker)</a></li>
+      <li><a href="#su-co">Khi gặp sự cố</a></li>
+    </ol>
+  </nav>
+
+  <section id="windows">
+    <h2><span class="no">1</span>Cài trên máy Windows</h2>
+    <p>Ứng dụng chạy trên một máy tính trong cơ quan. Máy đó bật thì máy tính, điện thoại khác cùng mạng wifi cũng dùng được.</p>
+    <div class="tip"><strong>Nếu nhận tệp cài đặt <span class="path">GaHue-Setup-1.0.0.exe</span>:</strong> bấm đúp tệp đó rồi bấm <strong>Cài đặt</strong>, không cần cài Node.js và bỏ qua bước 1, 2 dưới đây. Mở ứng dụng bằng biểu tượng <strong>Ga Huế</strong> trên màn hình hoặc trong menu Start.</div>
+    <ol class="steps">
+      <li><strong>Cài Node.js</strong> (làm một lần): vào <a href="https://nodejs.org">nodejs.org</a>, tải bản <strong>LTS</strong>, cài như phần mềm thường (bấm Next đến hết).</li>
+      <li><strong>Giải nén</strong> tệp <span class="path">GaHue-1.0.0.zip</span> vào một thư mục cố định, ví dụ <span class="path">D:\GaHue</span>. Không chạy thẳng trong tệp nén và không để trong thư mục Tải về (Downloads) hay dễ bị xoá.</li>
+      <li><strong>Bấm đúp</strong> vào tệp <span class="path">Chay-Ga-Hue.bat</span>. Một cửa sổ màu đen hiện ra và trình duyệt tự mở ứng dụng.</li>
+      <li>Nếu Windows hỏi <em>“Windows Defender Firewall has blocked some features…”</em>, đánh dấu <strong>Private networks</strong> rồi bấm <strong>Allow access</strong>. Có bước này điện thoại mới vào được.</li>
+    </ol>
+    <div class="warn"><strong>Giữ cửa sổ màu đen mở</strong> trong lúc dùng (thu nhỏ xuống thanh tác vụ là được). Đóng cửa sổ là tắt ứng dụng; dữ liệu đã tự lưu.</div>
+    <div class="tip"><strong>Mẹo: tự chạy khi bật máy.</strong> Bấm <kbd>Windows</kbd> + <kbd>R</kbd>, gõ <code>shell:startup</code>, Enter. Chuột phải vào <span class="path">Chay-Ga-Hue.bat</span> → <em>Create shortcut</em>, rồi kéo lối tắt vừa tạo vào thư mục vừa mở.</div>
+    <p>Nếu Windows hiện cảnh báo bảo mật khi mở tệp: bấm <strong>Run</strong>, hoặc <strong>More info</strong> → <strong>Run anyway</strong>.</p>
+  </section>
+
+  <section id="mac">
+    <h2><span class="no">2</span>Cài trên máy Mac</h2>
+    <ol class="steps">
+      <li>Cài Node.js bản <strong>LTS</strong> từ <a href="https://nodejs.org">nodejs.org</a> (tệp .pkg, bấm Tiếp tục đến hết).</li>
+      <li>Giải nén <span class="path">GaHue-1.0.0.zip</span>, kéo thư mục vào <span class="path">Tài liệu</span> (Documents) hoặc một chỗ cố định.</li>
+      <li>Lần đầu: <strong>chuột phải</strong> (hoặc Control + bấm) vào <span class="path">Chay-Ga-Hue.command</span> → <strong>Mở</strong> → <strong>Mở</strong>. Những lần sau chỉ cần bấm đúp.</li>
+    </ol>
+    <p>Nếu máy báo không mở được vì “không xác định được nhà phát triển”: vào <strong>Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật</strong>, kéo xuống, bấm <strong>Vẫn mở</strong>.</p>
+    <p>Trên Linux: mở Terminal trong thư mục ứng dụng, chạy <code>bash Chay-Ga-Hue.command</code>.</p>
+  </section>
+
+  <section id="thiet-lap">
+    <h2><span class="no">3</span>Thiết lập lần đầu</h2>
+    <p>Lần chạy đầu, ứng dụng có sẵn <strong>dữ liệu mẫu</strong> để xem thử các tính năng. Vào mục <strong>Cài đặt</strong> (biểu tượng bánh răng, góc dưới thanh bên trái) để thiết lập:</p>
+    <table>
+      <tr><th>Việc</th><th>Làm thế nào</th></tr>
+      <tr><td>Tên và chức vụ</td><td>Phần <em>Người dùng</em>: điền họ tên, chức vụ, mốc ngày an toàn chạy tàu, bấm Lưu.</td></tr>
+      <tr><td>Bật trợ lý AI</td><td>Phần <em>Trợ lý AI</em>: dán khoá Claude API (tạo tại <a href="https://platform.claude.com">platform.claude.com</a>, mục API Keys), bấm <strong>Lưu khoá</strong>. Ứng dụng tự kiểm tra khoá. Chưa có khoá thì soạn văn bản, rà soát hợp đồng, trợ lý AI chưa dùng được; mọi phần khác vẫn chạy bình thường.</td></tr>
+      <tr><td>Đặt mật khẩu</td><td>Phần <em>Đăng nhập và truy cập</em>: nhập mật khẩu mới hai lần, bấm <strong>Đặt mật khẩu</strong>. <strong>Nên đặt</strong> trước khi mở trên điện thoại hay cho người khác dùng chung mạng.</td></tr>
+      <tr><td>Bắt đầu dữ liệu thật</td><td>Trang <em>Tổng quan</em> → <strong>Xoá dữ liệu mẫu</strong>. Danh sách ga và loại ca được giữ lại để chỉnh tiếp.</td></tr>
+    </table>
+  </section>
+
+  <section id="dien-thoai">
+    <h2><span class="no">4</span>Dùng trên điện thoại, máy tính khác</h2>
+    <ol class="steps">
+      <li>Điện thoại bắt <strong>cùng mạng wifi</strong> với máy đang chạy ứng dụng.</li>
+      <li>Xem địa chỉ ở <strong>Cài đặt → Đăng nhập và truy cập → Mở trên điện thoại</strong> (dạng <code>http://192.168.1.20:8787</code>; địa chỉ này cũng hiện trong cửa sổ màu đen). Gõ địa chỉ đó vào trình duyệt điện thoại.</li>
+      <li>Thêm vào màn hình chính để mở như một ứng dụng:
+        <br><strong>iPhone (Safari):</strong> nút Chia sẻ → <em>Thêm vào MH chính</em>.
+        <br><strong>Android (Chrome):</strong> nút ⋮ → <em>Thêm vào màn hình chính</em>.</li>
+    </ol>
+    <div class="tip">Địa chỉ có thể đổi khi máy khởi động lại. Nhờ người quản trị mạng đặt <strong>IP cố định</strong> cho máy chạy ứng dụng để địa chỉ luôn giữ nguyên.</div>
+  </section>
+
+  <section id="sao-luu">
+    <h2><span class="no">5</span>Sao lưu, nâng cấp phiên bản</h2>
+    <h3>Dữ liệu nằm ở đâu</h3>
+    <p>Toàn bộ dữ liệu nằm trong thư mục <span class="path">data</span> cạnh tệp khởi động: <span class="path">data\db.json</span> (công việc, sổ tàu, hợp đồng, báo cáo…) và <span class="path">data\config.json</span> (khoá AI, mật khẩu). Cài bằng tệp Setup thì mở thư mục này từ menu Start → <strong>Ga Huế</strong> → <strong>Thư mục cài đặt và dữ liệu</strong>.</p>
+    <h3>Sao lưu</h3>
+    <p>Vào <strong>Cài đặt → Dữ liệu → Tải bản sao lưu</strong>, cất tệp vào USB hoặc ổ khác. Nên làm hằng tuần. Khôi phục: <strong>Chọn tệp sao lưu</strong> ở cùng chỗ.</p>
+    <h3>Nâng cấp lên phiên bản mới</h3>
+    <ol class="steps">
+      <li>Tắt ứng dụng (đóng cửa sổ màu đen).</li>
+      <li>Giải nén phiên bản mới ra thư mục mới.</li>
+      <li>Chép thư mục <span class="path">data</span> (và tệp <span class="path">.env</span> nếu có) từ thư mục cũ sang thư mục mới.</li>
+      <li>Chạy tệp khởi động trong thư mục mới. Kiểm tra dữ liệu đầy đủ rồi mới xoá thư mục cũ.</li>
+    </ol>
+    <p>Cài bằng tệp Setup thì gọn hơn: tắt ứng dụng rồi chạy tệp <span class="path">GaHue-Setup</span> của phiên bản mới. Bản mới cài đè lên bản cũ, dữ liệu giữ nguyên.</p>
+  </section>
+
+  <section id="may-chu">
+    <h2><span class="no">6</span>Chạy trên máy chủ bằng Docker</h2>
+    <p>Dành cho bộ phận tin học khi đặt ứng dụng trên máy chủ, NAS hoặc VPS. Trong thư mục ứng dụng:</p>
+    <pre>docker compose up -d --build</pre>
+    <p>Mở <code>http://&lt;địa chỉ máy chủ&gt;:8787</code>. Dữ liệu lưu trong volume <code>ga-hue-data</code>, không mất khi dựng lại. Khi đưa ra Internet, đặt sau nginx hoặc Caddy có HTTPS và ghi <code>TRUST_PROXY=1</code> vào tệp <span class="path">.env</span> (xem mẫu trong <span class="path">.env.example</span>).</p>
+  </section>
+
+  <section id="su-co">
+    <h2><span class="no">7</span>Khi gặp sự cố</h2>
+    <table>
+      <tr><th>Hiện tượng</th><th>Cách xử lý</th></tr>
+      <tr><td>Cửa sổ báo chưa cài Node.js</td><td>Cài Node.js bản LTS từ <a href="https://nodejs.org">nodejs.org</a>, rồi chạy lại tệp khởi động.</td></tr>
+      <tr><td>Báo “Cổng 8787 đang bị chương trình khác dùng”</td><td>Tạo tệp <span class="path">.env</span> cạnh tệp khởi động (chép từ <span class="path">.env.example</span>), thêm dòng <code>PORT=8788</code>, chạy lại.</td></tr>
+      <tr><td>Bấm đúp tệp khởi động nhưng chỉ mở trình duyệt rồi thôi</td><td>Ứng dụng đã chạy sẵn trong một cửa sổ khác; dùng tiếp bình thường.</td></tr>
+      <tr><td>Điện thoại không vào được</td><td>Kiểm tra cùng wifi; cửa sổ màu đen còn mở; trên Windows đã cho phép ở tường lửa (Control Panel → Windows Defender Firewall → Allow an app → đánh dấu Node.js ở cột Private).</td></tr>
+      <tr><td>Quên mật khẩu</td><td>Tắt ứng dụng, xoá tệp <span class="path">data\config.json</span>, chạy lại. Mật khẩu và khoá AI được xoá (dữ liệu công việc vẫn giữ nguyên); vào Cài đặt đặt lại.</td></tr>
+      <tr><td>AI báo khoá không hợp lệ</td><td>Tạo khoá mới tại platform.claude.com rồi dán lại ở Cài đặt → Trợ lý AI. Kiểm tra tài khoản Claude API còn hạn mức.</td></tr>
+      <tr><td>Làm đẹp ảnh, dựng video không chạy</td><td>Dùng Chrome hoặc Edge bản mới. Mục Ảnh, video không lưu lại: tải kết quả về trước khi tải lại trang.</td></tr>
+    </table>
+  </section>
+
+  <footer>Ga Huế · Km 688+320 tuyến đường sắt Thống Nhất · phiên bản 1.0.0</footer>
+</main>
+</body>
+</html>
